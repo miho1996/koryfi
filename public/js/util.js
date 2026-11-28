@@ -173,6 +173,13 @@ const HOLDER_SYMBOL = document.querySelector('meta[name="project-token-symbol"]'
 export const OFFICIAL_SYMBOL = HOLDER_SYMBOL || document.querySelector('meta[name="official-symbol"]')?.content || '';
 export const OFFICIAL = OFFICIAL_SYMBOL ? BUY_TOKEN : null;
 export const HOLDERS = HOLDER_SYMBOL ? BUY_TOKEN : null;
+// Koryfi holder tag: wallets holding the holder line of the project token (refreshed every 5 minutes)
+let holderSet = new Set();
+export async function loadHolderSet() {
+  if (!HOLDERS) return;
+  try { const j = await fetch('/api/holder/list').then((r) => r.json()); holderSet = new Set(j.wallets || []); } catch { /* keep the last list */ }
+}
+export const hTag = (w) => (w && holderSet.has(String(w).toLowerCase()) ? '<span class="htag" title="Holds the Koryfi holder line">K</span>' : '');
 export const BUY_URL = BUY_TOKEN ? `https://ponsfamily.com/launchpad/${BUY_TOKEN}` : null;
 export const isTokenCopy = (v) => !!OFFICIAL && !!v && v.token !== OFFICIAL
   && [v.symbol, v.name].some((label) => label?.toLowerCase() === OFFICIAL_SYMBOL.toLowerCase());

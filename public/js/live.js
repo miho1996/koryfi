@@ -1,5 +1,5 @@
 // Live: every bonding-curve trade on Robinhood Chain as it lands (server-sent events).
-import { esc, api, img, usd, eth, num, short, since, ICON, store, go, EXPLORER } from './util.js';
+import { esc, api, img, usd, eth, num, short, since, ICON, store, go, EXPLORER, hTag } from './util.js';
 
 export function render(el) {
   const f = store.get('liveFilter', { side: 'all', min: 0 });
@@ -23,7 +23,7 @@ export function render(el) {
     <span class="mono dim" data-ts="${x.ts}">${since(x.ts)}</span><span class="side ${x.side}">${x.dev ? `<span class="devtag">DEV</span> ` : ''}${x.side}</span>
     <span class="tok">${img(x.image, x.symbol, 'sm')}<b>${esc(x.symbol || '?')}</b></span>
     <span class="mono" style="text-align:right">${eth(x.eth, 4)}</span><span class="mono hm" style="text-align:right">${usd(x.usd)}</span><span class="mono hm dim" style="text-align:right">${usd(x.mcap_usd)}</span>
-    <a class="mono dim wl" href="${EXPLORER}/tx/${x.tx}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${short(x.wallet)} ${ICON.ext}</a></div>`;
+    <a class="mono dim wl" href="${EXPLORER}/tx/${x.tx}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${short(x.wallet)} ${ICON.ext}</a>${hTag(x.wallet)}</div>`;
   const ok = (x) => (f.side === 'all' || x.side === f.side || (f.side === 'dev' && x.dev)) && x.eth >= f.min;
   const paint = () => {
     const list = rows.filter(ok).slice(0, 200);

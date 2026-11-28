@@ -1,5 +1,5 @@
 // Top wallets: the wallets with the most net ETH out of Pons across indexed trades.
-import { esc, api, short, usd, eth, num, EXPLORER, ICON } from './util.js';
+import { esc, api, short, usd, eth, num, EXPLORER, ICON, hTag } from './util.js';
 
 export function render(el) {
   el.innerHTML = `<div class="page" style="max-width:920px">
@@ -14,7 +14,7 @@ export function render(el) {
       if (!alive) return;
       const rows = (top || []).map((w, i) => `<tr>
         <td class="mono dim">${i + 1}</td>
-        <td><a class="mono" href="${EXPLORER}/address/${esc(w.wallet)}" target="_blank" rel="noopener">${short(w.wallet)} ${ICON.ext}</a></td>
+        <td><a class="mono" href="${EXPLORER}/address/${esc(w.wallet)}" target="_blank" rel="noopener">${short(w.wallet)} ${ICON.ext}</a>${hTag(w.wallet)}</td>
         <td class="num">${num(w.trades, 0)}</td>
         <td class="num">${num(w.tokens, 0)}</td>
         <td class="num">${eth(w.net, 3)} Ξ</td>

@@ -16,7 +16,7 @@ const PAGES = {
     ['Live', 'up', 'Board, token pages, safety score, live trades, trending, wallet tracker, LP, perps data, funding radar'],
     ['Live', 'up', 'Buy and sell on Pons curves from your own wallet, with quick-buy presets and slippage control'],
     ['Live', 'up', 'Ask AI on live chain data, with follow-up questions'],
-    ...(HOLDERS ? [['Live', 'up', '<a class="acc" href="/holders" data-link>Holder access</a> for fee discounts and pro Ask AI']] : []),
+    ...(HOLDERS ? [['Live', 'up', '<a class="acc" href="/holders" data-link>Holder access</a>: Pro Ask AI and the Koryfi holder tag; instant alerts and early access next']] : []),
     ['Live', 'up', 'Dev DNA: every creator\'s past launches and how they ended, where the wallet was funded from, live dev sells'],
     ['Live', 'up', 'Trade graduated Pons tokens in-app: buy and sell straight in their pool'],
     ['Next', 'acc', 'Trade USDG pairs and other Robinhood Chain pools in-app through the best route'],

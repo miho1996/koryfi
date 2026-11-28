@@ -1,5 +1,5 @@
 // Koryfi shell: top bar, search, status bar and a tiny router.
-import { $, esc, api, img, usd, num, ICON, go, wallet, short, every, scoreBadge, store, officialTag, OFFICIAL, OFFICIAL_SYMBOL, HOLDERS, BUY_TOKEN, BUY_URL, toast } from './util.js';
+import { $, esc, api, img, usd, num, ICON, go, wallet, short, every, scoreBadge, store, officialTag, OFFICIAL, OFFICIAL_SYMBOL, HOLDERS, BUY_TOKEN, BUY_URL, loadHolderSet, toast } from './util.js';
 import { badge as holderBadge, holderStatus } from './holder.js';
 
 const SRC_URL = 'https://github.com/miho1996/koryfi';
@@ -191,6 +191,7 @@ addEventListener('route', route);
 addEventListener('wallet', route);
 const paintHolder = () => holderStatus().then((h) => { const el = document.getElementById('hbadge'); if (el) el.innerHTML = holderBadge(h); }).catch(() => {});
 if (HOLDERS) addEventListener('holder', paintHolder);
+if (HOLDERS) { loadHolderSet(); setInterval(loadHolderSet, 300000); }
 addEventListener('keydown', (e) => {
   if (e.key === '/' && !/input|textarea/i.test(document.activeElement?.tagName)) { e.preventDefault(); $('#search')?.classList.add('open'); $('#q')?.focus(); }
 });
