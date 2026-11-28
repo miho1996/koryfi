@@ -1,6 +1,7 @@
 // Koryfi shell: top bar, search, status bar and a tiny router.
 import { $, esc, api, img, usd, num, ICON, go, wallet, short, every, scoreBadge, store, officialTag, OFFICIAL, OFFICIAL_SYMBOL, HOLDERS, BUY_TOKEN, BUY_URL, loadHolderSet, toast } from './util.js';
 import { badge as holderBadge, holderStatus } from './holder.js';
+import { bellHtml, bindBell } from './alerts.js';
 
 const SRC_URL = 'https://github.com/miho1996/koryfi';
 const NAV = [
@@ -78,6 +79,7 @@ function header() {
     <span class="readout blk"><small>Block</small><span id="blk">${lastStats ? Number(lastStats.head).toLocaleString('en-US') : '—'}</span></span>
     <span class="eth" id="ethPx">—</span>
     ${BUY_URL ? `<a class="btn brand buytok" href="/token/${BUY_TOKEN}" data-link aria-label="Buy ${esc(buyLabel)}"><img src="/brand/koryfi-mark-dark.svg" alt="" width="16" height="16"><span>Buy <b>${esc(buyLabel)}</b></span></a>` : `<span class="btn brand buytok soon" role="note" aria-label="Koryfi token: coming soon" title="The Koryfi token is coming soon"><img src="/brand/koryfi-mark-dark.svg" alt="" width="16" height="16"><span>Buy token</span><i class="soonpill">SOON</i></span>`}
+    ${bellHtml()}
     <a class="btn ghost xlink" href="${X_URL}" target="_blank" rel="noopener" aria-label="Koryfi on X">${X_ICO}</a>
     <label class="search" id="search">${ICON.search}<input id="q" placeholder="Search ticker or contract" autocomplete="off" spellcheck="false" aria-label="Search tokens"><kbd>/</kbd><div class="results" id="results" hidden></div></label>
     <button class="btn ghost m-only" id="moreBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More">${ICON.dots}</button>
@@ -87,6 +89,7 @@ function header() {
   $('#connect')?.addEventListener('click', () => wallet.connect());
   $('#acct')?.addEventListener('click', (e) => menu(e.currentTarget, [['/portfolio', 'Portfolio', 'Balances and trades'], ['#copy', 'Copy address', short(addr)], ['#off', 'Disconnect', 'Forget this wallet']]));
   $('#moreBtn').addEventListener('click', (e) => menu(e.currentTarget, MORE));
+  bindBell();
   if (lastStats?.eth_usd) $('#ethPx').textContent = usd(lastStats.eth_usd, false).replace('$', '');
   bindSearch();
 }

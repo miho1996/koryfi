@@ -546,3 +546,22 @@ table.t .r, table.t th.r { text-align: right; }
 @media (max-width: 760px) { .top .buytok.soon { width: auto; padding: 0 8px; } .top .buytok.soon .soonpill { font-size: 9px; } }
 /* Koryfi holder tag next to a wallet */
 .htag { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 5px; border-radius: 3px; background: var(--accent); color: #0b0a07; font: 700 10px var(--display); vertical-align: -2px; letter-spacing: 0; }
+/* Alerts bell and panel */
+.top .bell { position: relative; width: 34px; padding: 0; justify-content: center; }
+.top .bell i { position: absolute; top: 3px; right: 2px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--down); color: #fff; font: 700 9px/15px var(--mono); font-style: normal; display: none; }
+.top .bell.has i { display: block; }
+.apanel { position: fixed; z-index: 60; width: min(380px, calc(100vw - 20px)); max-height: min(560px, calc(100vh - 90px)); display: flex; flex-direction: column; background: var(--pop); border: 1px solid var(--line); border-radius: var(--r2); box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+.apanel .ah { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.apanel .adelay { font: 500 11px var(--mono); color: var(--accent); }
+.apanel .ainst { font: 500 11px var(--mono); color: var(--up); }
+.apanel .alist { overflow: auto; flex: 1; }
+.apanel .ai { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--line); color: inherit; font-size: 13px; }
+.apanel .ai:hover { background: var(--panel2); }
+.apanel .aic { width: 14px; text-align: center; font-size: 11px; color: var(--dim); }
+.apanel .ai.dev_sell .aic { color: var(--down); } .apanel .ai.graduated .aic, .apanel .ai.near .aic { color: var(--up); } .apanel .ai.whale .aic, .apanel .ai.smart .aic { color: var(--accent); }
+.apanel .at { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apanel .aa { font: 400 11px var(--mono); color: var(--faint); }
+.apanel .aset { padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.apanel .aset summary { cursor: pointer; color: var(--dim); }
+.apanel .aset label { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+.apanel .aset .btn { margin-top: 8px; }
