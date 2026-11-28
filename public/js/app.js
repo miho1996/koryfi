@@ -2,6 +2,7 @@
 import { $, esc, api, img, usd, num, ICON, go, wallet, short, every, scoreBadge, store, officialTag, OFFICIAL, OFFICIAL_SYMBOL, HOLDERS, BUY_TOKEN, BUY_URL, toast } from './util.js';
 import { badge as holderBadge, holderStatus } from './holder.js';
 
+const SRC_URL = 'https://github.com/miho1996/koryfi';
 const NAV = [
   ['/board', 'Board', ICON.board],
   ['/trending', 'Trending', ICON.trend],
@@ -18,6 +19,7 @@ const SIDE = [
   ['/docs', 'Docs', ICON.doc],
   ['/roadmap', 'Roadmap', ICON.map],
   ['/api', 'API', ICON.code],
+  [SRC_URL, 'Source code', ICON.code],
   ['/settings', 'Settings', ICON.gear],
 ];
 const MORE = [
@@ -28,6 +30,7 @@ const MORE = [
   '-',
   ['/settings', 'Settings', 'Quick-buy, slippage, display'],
   ['/security', 'Security', 'How we keep you safe'],
+  [SRC_URL, 'Source code', 'Read the open code on GitHub'],
   ['/terms', 'Terms', 'Use at your own risk'],
 ];
 
@@ -59,7 +62,7 @@ function header() {
   const path = location.pathname;
   const addr = wallet.address;
   const key = (path.split('/')[1] || 'board');
-  const nv = (href, label, ico, ct = '') => `<a class="nv ${isOn(href, path) ? 'on' : ''}" href="${href}" data-link aria-label="${label}">${ico}<span class="lb">${label}</span>${ct}<span class="tip">${label}</span></a>`;
+  const nv = (href, label, ico, ct = '') => `<a class="nv ${isOn(href, path) ? 'on' : ''}" href="${href}" ${href.startsWith('/') ? 'data-link' : 'target="_blank" rel="noopener"'} aria-label="${label}">${ico}<span class="lb">${label}</span>${ct}<span class="tip">${label}</span></a>`;
   $('#rail').innerHTML = `<a class="brand" href="/board" data-link aria-label="Koryfi home"><img src="/brand/koryfi-logo.svg" alt=""><span>Koryfi</span></a>
     ${NAV.map(([href, label, ico, extra]) => nv(href, label, ico, extra ? '<span class="ct tagx">Beta</span>' : '')).join('')}
     <span class="sp"></span>
@@ -93,7 +96,7 @@ function menu(anchor, items) {
   const m = document.createElement('div');
   m.className = 'menu';
   m.setAttribute('role', 'menu');
-  m.innerHTML = items.map((i) => (i === '-' ? '<hr>' : `<a href="${i[0]}" ${i[0].startsWith('/') ? 'data-link' : ''} role="menuitem"><b>${esc(i[1])}</b><small>${esc(i[2])}</small></a>`)).join('');
+  m.innerHTML = items.map((i) => (i === '-' ? '<hr>' : `<a href="${i[0]}" ${i[0].startsWith('/') ? 'data-link' : i[0].startsWith('#') ? '' : 'target="_blank" rel="noopener"'} role="menuitem"><b>${esc(i[1])}</b><small>${esc(i[2])}</small></a>`)).join('');
   document.body.appendChild(m);
   const r = anchor.getBoundingClientRect();
   m.style.top = (r.bottom + 6 + m.offsetHeight > innerHeight - 10 ? r.top - m.offsetHeight - 6 : r.bottom + 6) + 'px';

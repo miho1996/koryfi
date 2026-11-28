@@ -60,8 +60,9 @@ const PAGES = {
     <h2>Notes</h2><p>Data is free while we are in beta. A token's <code>score</code>, <code>band</code> and <code>flags</code> follow the rules on the About page. Net ETH in <code>top</code> is ETH received from sells minus ETH spent on buys, so it is not profit: a wallet can still hold tokens it never sold.</p>
     <h2>AI</h2><p><code>POST /api/ask</code> with <code>{"q": "...", "token": "0x..."}</code></p><p>Please keep it under a request per second. Perps data comes straight from Lighter's public API.</p></div>`,
   security: () => `<div class="doc"><h1>Security</h1><p>Koryfi never asks for your seed phrase or private key, and never holds your funds.</p>
-    <h2>Read-only today</h2><p>Connecting a wallet only shares your public address so we can show your portfolio. No signatures, no approvals.</p>
+    <h2>Connecting a wallet</h2><p>Connecting only shares your public address. Nothing is signed until you press Buy, Sell or Sign in, and your wallet shows every request before you confirm. Selling asks for one approval of that token to its curve or the Pons router, nothing else.</p>
     <h2>How trading works</h2><p>Every trade is signed in your own wallet, with the exact amount, slippage and route shown before you confirm.</p>
+    <h2>Open code</h2><p>The trade ticket, wallet sign-in and the fake X check are public, so you can read exactly what you sign: <a class="acc" href="https://github.com/miho1996/koryfi" target="_blank" rel="noopener">github.com/miho1996/koryfi</a>.</p>
     <h2>Stay safe</h2><p>Check the contract address before you buy. Koryfi will only ever link to its own domain. Report anything suspicious on X.</p></div>`,
   terms: () => `<div class="doc"><h1>Terms</h1><p>Koryfi shows public blockchain data for information only. Nothing here is financial advice. New tokens are extremely risky and can go to zero. Perpetual futures use leverage and you can lose all the funds you add. You are responsible for your own decisions and for following the laws where you live. Data can be delayed or wrong; always verify on-chain.</p></div>`,
   settings: () => {
