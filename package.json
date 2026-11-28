@@ -1,0 +1,12 @@
+{
+  "name": "koryfi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Koryfi: AI trading terminal for Robinhood Chain. Pons launches, trending, live trades, LP, wallet tracker, perps and funding radar.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "lightweight-charts": "4.2.3"
+  }
+}
